@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба Александра и Анастасии</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap');
+
+body{
+margin:0;
+font-family:'Montserrat',sans-serif;
+background:linear-gradient(180deg,#f8f3ea,#efe6d6);
+color:#333;
+}
+.container{
+max-width:700px;
+margin:20px auto;
+background:#fffdf9;
+border-radius:20px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+.hero-photo img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:16px;
+margin-bottom:25px;
+}
+.names{font-size:30px;font-weight:600;text-align:center;}
+h1{text-align:center;font-family:'Playfair Display',serif;}
+.date{text-align:center;margin-bottom:10px;}
+#countdown{
+text-align:center;
+padding:12px;
+border:1px solid #d7ccb8;
+border-radius:10px;
+background:#faf7f0;
+margin-bottom:20px;
+}
+.section{margin-top:30px;}
+.section h2{font-family:'Playfair Display',serif;}
+.venue{
+display:flex;
+gap:15px;
+align-items:center;
+flex-wrap:wrap;
+}
+.venue img{
+width:220px;
+border-radius:12px;
+object-fit:cover;
+}
+.timeline{
+background:#faf7f0;
+padding:15px;
+border-radius:12px;
+margin-bottom:10px;
+}
+.colors{display:flex;gap:15px;justify-content:center;margin:20px 0;}
+.color{
+width:40px;height:40px;border-radius:50%;
+border:1px solid #ccc;
+}
+.white{background:#fff;}
+.beige{background:#d8c1a0;}
+.blue{background:#1f3f75;}
+form input,form select,button{
+width:100%;
+box-sizing:border-box;
+padding:12px;
+margin-bottom:12px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+button{
+cursor:pointer;
+background:#fff;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero-photo">
+<img src="couple.jpg" alt="Александр и Анастасия">
+</div>
+
+<div class="names">Александр & Анастасия</div>
+<h1>Мы женимся</h1>
+<div class="date">21 августа 2026</div>
+
+<p style="text-align:center;">
+Мы будем рады видеть вас на нашем свадебном дне.
+Присоединяйтесь к нам, чтобы разделить радость и счастье вместе!<br> Дорогие гости! Если вы планируете подарить нам подарок, мы будем рады денежному вкладу в бюджет нашей молодой семьи. Это поможет нам осуществить наши совместные планы и мечты.
+</p>
+
+<div id="countdown"></div>
+
+<div class="section">
+<h2>📍 Место проведения</h2>
+<div class="venue">
+<img src="usadba.jpg" alt="Усадьба">
+<div>
+<a href="https://yandex.ru/maps/-/CPx8V8II" target="_blank">Белгородская область,<br>
+Старооскольский городской округ,<br>
+территория Базы Отдыха, 21</a>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>🕒 Программа дня</h2>
+
+<div class="timeline">
+<b>15:00–16:00</b><br>
+Торжественная церемония регистрации в Усадьбе<br>
+Фуршет<br>
+Фотосессия гостей с молодожёнами<br>
+Видеоинтервью гостей (по желанию)
+</div>
+
+<div class="timeline">
+<b>16:00–22:00</b><br>
+Праздничный банкет
+</div>
+</div>
+
+<div class="section">
+<h2>👗 Цветовая гамма и Дресс-код</h2>
+<p>Цветовая гамма нашего праздника.</p>
+
+<div class="colors">
+<div class="color white"></div>
+<div class="color beige"></div>
+<div class="color blue"></div>
+</div>
+
+<p><b>Дресс-код:</b> можете приходить в любой одежде по вашему желанию </p>
+<p><b>Просим избегать голубого цвета.</b></p>
+</div>
+
+<div class="section">
+<h2>Подтверждение присутствия</h2>
+
+<form id="weddingForm">
+<select name="answer" required>
+<option value="">Вы будете присутствовать?</option>
+<option value="Буду">С радостью буду</option>
+<option value="Не смогу">К сожалению, не смогу</option>
+</select>
+
+<input type="text" name="fio" placeholder="Ваше ФИО" required>
+
+<button type="submit" style="background-color: #2ecc71; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Подтвердить</button>
+</form>
+
+<p id="thanks" style="display:none;">
+Спасибо! Мы с нетерпением ждём встречи с вами ❤️
+</p>
+</div>
+
+</div>
+
+<script>
+function updateCountdown(){
+const weddingDate = new Date("2026-08-21T00:00:00");
+const now = new Date();
+const diff = weddingDate - now;
+
+if(diff <= 0){
+document.getElementById("countdown").innerHTML = "Сегодня наш свадебный день ❤️";
+return;
+}
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+
+document.getElementById("countdown").innerHTML =
+`До свадьбы осталось: <b>${days}</b> дн. <b>${hours}</b> ч. <b>${minutes}</b> мин.`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,60000);
+
+document.getElementById("weddingForm").onsubmit = function(e){
+e.preventDefault();
+
+var form = e.target;
+var data = new FormData(form);
+
+fetch("https://script.google.com/macros/s/AKfycbyZUDt-UqFEGMv1hl5IKj03ysYv4oOf6BZWup3koXdhrq3WKBHIgg8r4wpnxJC1KvFZqg/exec",{
+method:"POST",
+body:data
+})
+.then(r=>r.text())
+.then(result=>{
+if(result==="success"){
+form.style.display="none";
+document.getElementById("thanks").style.display="block";
+}
+});
+};
+</script>
+
+</body>
+</html>
